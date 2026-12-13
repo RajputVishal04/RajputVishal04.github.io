@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<!-- saved from url=(0073)file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html -->
+<html lang="en" class="scroll-smooth" data-theme="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vishal Singh Rajput — Full Stack Developer, ML &amp; IoT Engineer</title>
+  <meta name="description" content="Portfolio of Vishal Singh Rajput, a Full Stack Developer and B.Tech Computer Science &amp; Engineering student at Indus University, Ahmedabad, specializing in web applications, Machine Learning, and IoT systems.">
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./index_files/css2" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="./index_files/saved_resource"></script>
+
+  <!-- Theme Initialization (prevents flash of wrong theme) -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('vsr-portfolio-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <style>
+    /* ==========================================================================
+       Design Tokens: Dark Mode (Default) & Light Mode
+       ========================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg-primary: #0B1120;
+      --bg-surface: #111827;
+      --bg-surface-hover: #172033;
+      --bg-elevated: #0F172A;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text-primary: #F8FAFC;
+      --text-muted: #94A3B8;
+      --accent-primary: #0EA5E9;
+      --accent-primary-hover: #38BDF8;
+      --accent-primary-soft: rgba(14, 165, 233, 0.12);
+      --accent-secondary: #10B981;
+      --accent-secondary-soft: rgba(16, 185, 129, 0.12);
+      --nav-bg: rgba(11, 17, 32, 0.85);
+      --grid-line: rgba(148, 163, 184, 0.05);
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+      --danger: #F87171;
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-surface-hover: #F1F5F9;
+      --bg-elevated: #F1F5F9;
+      --border-subtle: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-primary: #0F172A;
+      --text-muted: #475569;
+      --accent-primary: #0284C7;
+      --accent-primary-hover: #0369A1;
+      --accent-primary-soft: rgba(2, 132, 199, 0.1);
+      --accent-secondary: #059669;
+      --accent-secondary-soft: rgba(5, 150, 105, 0.1);
+      --nav-bg: rgba(248, 250, 252, 0.88);
+      --grid-line: rgba(15, 23, 42, 0.04);
+      --shadow-card: 0 10px 25px -10px rgba(15, 23, 42, 0.08);
+      --danger: #DC2626;
+    }
+
+    /* Base Typography & Layout */
+    html {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      text-wrap: balance;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Subtle Engineering Grid Background */
+    .bg-engineering-grid {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Surface & Card Styling */
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: transform 200ms ease-out, border-color 200ms ease-out, opacity 200ms ease-out;
+    }
+
+    .surface-card-interactive:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    /* Focus Rings for Keyboard Accessibility */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    /* Active Navigation Indicator */
+    .nav-link {
+      color: var(--text-muted);
+      transition: color 180ms ease-out;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text-primary);
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: 0.25rem;
+      height: 2px;
+      border-radius: 9999px;
+      background-color: var(--accent-primary);
+    }
+
+    /* Filter Pill Active State */
+    .filter-pill {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      transition: transform 160ms ease-out, opacity 160ms ease-out, background-color 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
+    }
+    .filter-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .filter-pill.active {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    /* Modal Animation */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease-out;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(12px) scale(0.98);
+      opacity: 0;
+      transition: transform 220ms ease-out, opacity 220ms ease-out;
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-0{bottom:0px}.right-0{right:0px}.top-0{top:0px}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-16{height:4rem}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-\[90vh\]{max-height:90vh}.min-h-\[44px\]{min-height:44px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-72{width:18rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-6xl{max-width:72rem}.max-w-\[85vw\]{max-width:85vw}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}.cursor-pointer{cursor:pointer}.resize-y{resize:vertical}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-10{gap:2.5rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.bg-slate-950\/70{background-color:rgb(2 6 23 / 0.7)}.bg-slate-950\/75{background-color:rgb(2 6 23 / 0.75)}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-6{padding-bottom:1.5rem}.pt-1{padding-top:0.25rem}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.12\]{line-height:1.12}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.opacity-75{opacity:0.75}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.selection\:bg-sky-500\/20 *::selection{background-color:rgb(14 165 233 / 0.2)}.selection\:text-sky-400 *::selection{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.selection\:bg-sky-500\/20::selection{background-color:rgb(14 165 233 / 0.2)}.selection\:text-sky-400::selection{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-sky-500:hover{--tw-border-opacity:1;border-color:rgb(14 165 233 / var(--tw-border-opacity, 1))}.hover\:text-sky-400:hover{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:not-sr-only:focus{position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:normal}.focus\:fixed:focus{position:fixed}.focus\:left-4:focus{left:1rem}.focus\:top-4:focus{top:1rem}.focus\:z-50:focus{z-index:50}.focus\:rounded-lg:focus{border-radius:0.5rem}.focus\:bg-sky-600:focus{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.focus\:px-4:focus{padding-left:1rem;padding-right:1rem}.focus\:py-3:focus{padding-top:0.75rem;padding-bottom:0.75rem}.focus\:font-medium:focus{font-weight:500}.focus\:text-white:focus{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:inline-flex{display:inline-flex}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-20{padding-top:5rem;padding-bottom:5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:gap-12{gap:3rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:py-24{padding-top:6rem;padding-bottom:6rem}.lg\:text-\[3\.25rem\]{font-size:3.25rem}}</style></head>
+<body class="min-h-screen flex flex-col selection:bg-sky-500/20 selection:text-sky-400">
+  <!-- Skip to Content Link for Keyboard & Screen Reader Users -->
+  <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-3 focus:rounded-lg focus:font-medium focus:bg-sky-600 focus:text-white">
+    Skip to main content
+  </a>
+
+  <!-- ========================================================================
+       1. STICKY NAVIGATION BAR
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md border-b" style="background-color: var(--nav-bg); border-color: var(--border-subtle);">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4" aria-label="Primary Navigation">
+      <!-- Brand Mark -->
+      <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#top" class="flex items-center gap-2.5 min-h-[44px] cursor-pointer group">
+        <span class="w-9 h-9 rounded-lg flex items-center justify-center font-heading font-extrabold text-sm tracking-tight text-white" style="background-color: var(--accent-primary);">
+          VSR<span style="color: #E0F2FE;">.</span>
+        </span>
+        <span class="font-heading font-bold text-base tracking-tight hidden sm:inline" style="color: var(--text-primary);">
+          Vishal Singh Rajput
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex items-center gap-1" role="menubar">
+        <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#about" data-nav="about" class="nav-link relative px-3.5 py-2.5 min-h-[44px] inline-flex items-center text-sm font-medium rounded-lg cursor-pointer">About</a>
+        <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#skills" data-nav="skills" class="nav-link relative px-3.5 py-2.5 min-h-[44px] inline-flex items-center text-sm font-medium rounded-lg cursor-pointer">Skills</a>
+        <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#projects" data-nav="projects" class="nav-link relative px-3.5 py-2.5 min-h-[44px] inline-flex items-center text-sm font-medium rounded-lg cursor-pointer">Projects</a>
+        <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#education" data-nav="education" class="nav-link relative px-3.5 py-2.5 min-h-[44px] inline-flex items-center text-sm font-medium rounded-lg cursor-pointer">Education</a>
+        <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#contact" data-nav="contact" class="nav-link relative px-3.5 py-2.5 min-h-[44px] inline-flex items-center text-sm font-medium rounded-lg cursor-pointer">Contact</a>
+      </div>
+
+      <!-- Right Controls: Theme Toggle, CTA, Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="w-11 h-11 rounded-lg flex items-center justify-center border cursor-pointer transition-transform duration-200 hover:scale-105" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);">
+          <!-- Sun Icon (shown in dark mode to switch to light) -->
+          <svg id="icon-sun" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode to switch to dark) -->
+          <svg id="icon-moon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <!-- Desktop CTA -->
+        <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#contact" class="hidden sm:inline-flex items-center justify-center gap-2 px-4 min-h-[44px] rounded-lg text-sm font-semibold text-white cursor-pointer transition-transform duration-200 hover:-translate-y-0.5" style="background-color: var(--accent-primary);">
+          Get in Touch
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-open" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer" class="md:hidden w-11 h-11 rounded-lg flex items-center justify-center border cursor-pointer" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden md:hidden" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm"></div>
+    <div class="fixed top-0 right-0 bottom-0 w-72 max-w-[85vw] p-6 flex flex-col justify-between border-l shadow-2xl" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b" style="border-color: var(--border-subtle);">
+          <span class="font-heading font-bold text-base" style="color: var(--text-primary);">Navigation</span>
+          <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="w-11 h-11 rounded-lg flex items-center justify-center border cursor-pointer" style="border-color: var(--border-subtle); color: var(--text-primary);">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="flex flex-col gap-2 mt-6">
+          <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#about" class="mobile-nav-link px-4 py-3 min-h-[44px] rounded-lg text-base font-medium cursor-pointer" style="color: var(--text-primary);">About</a>
+          <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#skills" class="mobile-nav-link px-4 py-3 min-h-[44px] rounded-lg text-base font-medium cursor-pointer" style="color: var(--text-primary);">Skills</a>
+          <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#projects" class="mobile-nav-link px-4 py-3 min-h-[44px] rounded-lg text-base font-medium cursor-pointer" style="color: var(--text-primary);">Projects</a>
+          <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#education" class="mobile-nav-link px-4 py-3 min-h-[44px] rounded-lg text-base font-medium cursor-pointer" style="color: var(--text-primary);">Education</a>
+          <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#contact" class="mobile-nav-link px-4 py-3 min-h-[44px] rounded-lg text-base font-medium cursor-pointer" style="color: var(--text-primary);">Contact</a>
+        </div>
+      </div>
+      <div class="pt-6 border-t" style="border-color: var(--border-subtle);">
+        <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#contact" class="mobile-nav-link w-full inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[44px] rounded-lg text-sm font-semibold text-white cursor-pointer" style="background-color: var(--accent-primary);">
+          Get in Touch
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+  <main id="main-content" class="flex-1">
+
+    <!-- ======================================================================
+         2. HERO SECTION
+         ====================================================================== -->
+    <section id="top" class="relative bg-engineering-grid border-b py-14 sm:py-20 lg:py-24" style="border-color: var(--border-subtle);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Column: Intro & CTAs -->
+          <div class="lg:col-span-7 flex flex-col items-start">
+            <!-- Availability Pill -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border text-xs sm:text-sm font-medium mb-6" style="background-color: var(--accent-secondary-soft); border-color: rgba(16, 185, 129, 0.28); color: var(--accent-secondary);">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background-color: var(--accent-secondary);"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5" style="background-color: var(--accent-secondary);"></span>
+              </span>
+              Open to Internships &amp; Entry-Level Engineering Roles
+            </div>
+
+            <!-- Main H1 -->
+            <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-[3.25rem] leading-[1.12] tracking-tight mb-4" style="color: var(--text-primary);">
+              Vishal Singh Rajput
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="font-heading font-semibold text-lg sm:text-xl mb-5" style="color: var(--accent-primary);">
+              Full Stack Developer, Machine Learning Practitioner &amp; IoT Systems Builder.
+            </p>
+
+            <!-- Concise Bio -->
+            <p class="text-base sm:text-lg leading-relaxed max-w-2xl mb-8" style="color: var(--text-muted);">
+              Computer Science Engineering student at Indus University, Ahmedabad, focused on engineering secure three-tier web applications, training high-accuracy predictive models, and building connected embedded systems.
+            </p>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3 mb-8 w-full sm:w-auto">
+              <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#projects" class="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl text-sm font-semibold text-white cursor-pointer transition-transform duration-200 hover:-translate-y-0.5" style="background-color: var(--accent-primary);">
+                Explore Projects
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+
+              <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#contact" class="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl text-sm font-semibold border cursor-pointer transition-transform duration-200 hover:-translate-y-0.5" style="background-color: var(--bg-surface); border-color: var(--border-strong); color: var(--text-primary);">
+                Contact Me
+              </a>
+
+              <button type="button" data-copy="vishalsinghrajput94316@gmail.com" class="copy-trigger inline-flex items-center justify-center gap-2 px-4 py-3 min-h-[44px] rounded-xl text-sm font-medium border cursor-pointer transition-transform duration-200 hover:-translate-y-0.5" style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-muted);" aria-label="Copy email address vishalsinghrajput94316@gmail.com">
+                <svg class="w-4 h-4 copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <svg class="w-4 h-4 check-icon hidden" style="color: var(--accent-secondary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span class="copy-label">Copy Email</span>
+              </button>
+            </div>
+
+            <!-- Social / Quick Links Row -->
+            <div class="flex flex-wrap items-center gap-3 text-sm" style="color: var(--text-muted);">
+              <a href="https://github.com/your-github-username" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-2 min-h-[44px] rounded-lg border cursor-pointer transition-colors hover:text-sky-400" style="background-color: var(--bg-surface); border-color: var(--border-subtle);" aria-label="GitHub Profile">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                </svg>
+                <span>GitHub</span>
+              </a>
+
+              <a href="https://www.linkedin.com/in/vishalsingh-cse/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-2 min-h-[44px] rounded-lg border cursor-pointer transition-colors hover:text-sky-400" style="background-color: var(--bg-surface); border-color: var(--border-subtle);" aria-label="LinkedIn Profile">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect width="4" height="12" x="2" y="9"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+
+              <a href="mailto:vishalsinghrajput94316@gmail.com" class="inline-flex items-center gap-2 px-3 py-2 min-h-[44px] rounded-lg border cursor-pointer transition-colors hover:text-sky-400" style="background-color: var(--bg-surface); border-color: var(--border-subtle);" aria-label="Send Email">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>Email</span>
+              </a>
+
+              <span class="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg border" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+                <svg class="w-4 h-4" style="color: var(--accent-secondary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Ahmedabad, India</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Engineering Snapshot Bento Card -->
+          <div class="lg:col-span-5">
+            <div class="surface-card rounded-2xl overflow-hidden">
+              <!-- Terminal-Inspired Header -->
+              <div class="px-5 py-3.5 border-b flex items-center justify-between" style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4" style="color: var(--accent-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="4 17 10 11 4 5"></polyline>
+                    <line x1="12" x2="20" y1="19" y2="19"></line>
+                  </svg>
+                  <span class="font-mono-tech text-xs font-medium" style="color: var(--text-primary);">engineering_snapshot.json</span>
+                </div>
+                <span class="font-mono-tech text-[11px] px-2 py-0.5 rounded-md" style="background-color: var(--accent-secondary-soft); color: var(--accent-secondary);">VERIFIED</span>
+              </div>
+
+              <!-- 4 Metrics Grid -->
+              <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
+                  <div class="font-mono-tech font-semibold text-2xl mb-1" style="color: var(--accent-primary);">132,000+</div>
+                  <div class="text-xs leading-snug" style="color: var(--text-muted);">IoT Telemetry Rows Cleaned &amp; Analyzed</div>
+                </div>
+
+                <div class="p-4 rounded-xl border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
+                  <div class="font-mono-tech font-semibold text-2xl mb-1" style="color: var(--accent-secondary);">0.8844 R²</div>
+                  <div class="text-xs leading-snug" style="color: var(--text-muted);">Gradient Boosting Climate Model Accuracy</div>
+                </div>
+
+                <div class="p-4 rounded-xl border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
+                  <div class="font-mono-tech font-semibold text-2xl mb-1" style="color: var(--text-primary);">3-Tier</div>
+                  <div class="text-xs leading-snug" style="color: var(--text-muted);">Secure RBAC Full-Stack Architectures (MediCore &amp; SpotBook)</div>
+                </div>
+
+                <div class="p-4 rounded-xl border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle);">
+                  <div class="font-mono-tech font-semibold text-2xl mb-1" style="color: var(--text-primary);">End-to-End</div>
+                  <div class="text-xs leading-snug" style="color: var(--text-muted);">Web, Predictive ML &amp; ESP32 Hardware Integration</div>
+                </div>
+              </div>
+
+              <!-- Bottom Status Bar -->
+              <div class="px-5 py-3.5 border-t flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">
+                <span>Location: <strong style="color: var(--text-primary);">Ahmedabad, India</strong></span>
+                <span>Degree: <strong style="color: var(--text-primary);">B.Tech CSE '27</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. ABOUT & ENGINEERING FOCUS SECTION
+         ====================================================================== -->
+    <section id="about" class="py-16 sm:py-20 border-b" style="border-color: var(--border-subtle);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-primary);">01 / About</span>
+          <h2 class="font-heading font-bold text-3xl sm:text-4xl mt-2 mb-4" style="color: var(--text-primary);">Engineering Focus</h2>
+          <p class="text-base sm:text-lg leading-relaxed" style="color: var(--text-muted);">
+            I am a motivated Full Stack Developer and Computer Science Engineering student with hands-on expertise across web development, Machine Learning, and IoT. I enjoy translating complex technical requirements into secure, scalable, and user-centric software—from normalized relational databases and predictive models to embedded hardware dashboards.
+          </p>
+        </div>
+
+        <!-- 3 Domain Pillar Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Pillar 1 -->
+          <article class="surface-card surface-card-interactive rounded-2xl p-6 flex flex-col">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                <path d="M3 9h18"></path>
+                <path d="M9 21V9"></path>
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg mb-2.5" style="color: var(--text-primary);">Full-Stack Web Engineering</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-muted);">
+              Architecting three-tier web applications with role-based access control, secure PHP/PDO backends, AJAX and AngularJS frontends, and normalized MySQL/PostgreSQL databases.
+            </p>
+          </article>
+
+          <!-- Pillar 2 -->
+          <article class="surface-card surface-card-interactive rounded-2xl p-6 flex flex-col">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background-color: var(--accent-secondary-soft); color: var(--accent-secondary);">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18"></path>
+                <path d="m19 9-5 5-4-4-3 3"></path>
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg mb-2.5" style="color: var(--text-primary);">AI &amp; Predictive Modeling</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-muted);">
+              Cleaning and analyzing large-scale datasets with Python, Pandas, and NumPy; training Scikit-learn regression models; and deploying interactive Gradio interfaces alongside Prompt Engineering.
+            </p>
+          </article>
+
+          <!-- Pillar 3 -->
+          <article class="surface-card surface-card-interactive rounded-2xl p-6 flex flex-col">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-5" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="16" height="16" x="4" y="4" rx="2"></rect>
+                <rect width="6" height="6" x="9" y="9" rx="1"></rect>
+                <path d="M15 2v2"></path>
+                <path d="M15 20v2"></path>
+                <path d="M2 15h2"></path>
+                <path d="M2 9h2"></path>
+                <path d="M20 15h2"></path>
+                <path d="M20 9h2"></path>
+                <path d="M9 2v2"></path>
+                <path d="M9 20v2"></path>
+              </svg>
+            </div>
+            <h3 class="font-heading font-bold text-lg mb-2.5" style="color: var(--text-primary);">Embedded Systems &amp; IoT</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-muted);">
+              Developing C++ firmware for ESP32 and Arduino microcontrollers, hosting local HTTP web servers, calibrating GPIO hardware alerts, and streaming live environmental telemetry.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. TECHNICAL SKILLS SECTION
+         ====================================================================== -->
+    <section id="skills" class="py-16 sm:py-20 border-b" style="border-color: var(--border-subtle);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-primary);">02 / Capabilities</span>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl mt-2" style="color: var(--text-primary);">Technical Skills</h2>
+          </div>
+
+          <!-- Interactive Category Filter Pills -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter skills by category">
+            <button type="button" data-skill-filter="all" class="skill-filter filter-pill active px-3.5 py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-medium cursor-pointer">All Skills</button>
+            <button type="button" data-skill-filter="frontend" class="skill-filter filter-pill px-3.5 py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-medium cursor-pointer">Frontend</button>
+            <button type="button" data-skill-filter="backend" class="skill-filter filter-pill px-3.5 py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-medium cursor-pointer">Backend</button>
+            <button type="button" data-skill-filter="databases" class="skill-filter filter-pill px-3.5 py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-medium cursor-pointer">Databases</button>
+            <button type="button" data-skill-filter="data" class="skill-filter filter-pill px-3.5 py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-medium cursor-pointer">Data Science</button>
+            <button type="button" data-skill-filter="ai" class="skill-filter filter-pill px-3.5 py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-medium cursor-pointer">AI &amp; ML</button>
+            <button type="button" data-skill-filter="cloud" class="skill-filter filter-pill px-3.5 py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-medium cursor-pointer">Cloud &amp; IoT</button>
+          </div>
+        </div>
+
+        <!-- 6 Categorized Skill Cards -->
+        <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Frontend -->
+          <div data-skill-category="frontend" class="skill-card surface-card rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <h3 class="font-heading font-bold text-base" style="color: var(--text-primary);">Frontend</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">HTML5</span>
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">CSS3</span>
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">JavaScript</span>
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">AngularJS</span>
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">Tailwind CSS</span>
+            </div>
+          </div>
+
+          <!-- Backend -->
+          <div data-skill-category="backend" class="skill-card surface-card rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect>
+                  <rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect>
+                  <line x1="6" x2="6.01" y1="6" y2="6"></line>
+                  <line x1="6" x2="6.01" y1="18" y2="18"></line>
+                </svg>
+              </div>
+              <h3 class="font-heading font-bold text-base" style="color: var(--text-primary);">Backend</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">PHP</span>
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">C</span>
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">C++</span>
+            </div>
+          </div>
+
+          <!-- Databases -->
+          <div data-skill-category="databases" class="skill-card surface-card rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background-color: var(--accent-secondary-soft); color: var(--accent-secondary);">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M3 5V19A9 3 0 0 0 21 19V5"></path>
+                  <path d="M3 12A9 3 0 0 0 21 12"></path>
+                </svg>
+              </div>
+              <h3 class="font-heading font-bold text-base" style="color: var(--text-primary);">Databases</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">MySQL</span>
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">PostgreSQL</span>
+            </div>
+          </div>
+
+          <!-- Data Science & Analysis -->
+          <div data-skill-category="data" class="skill-card surface-card rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background-color: var(--accent-secondary-soft); color: var(--accent-secondary);">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" x2="18" y1="20" y2="10"></line>
+                  <line x1="12" x2="12" y1="20" y2="4"></line>
+                  <line x1="6" x2="6" y1="20" y2="14"></line>
+                </svg>
+              </div>
+              <h3 class="font-heading font-bold text-base" style="color: var(--text-primary);">Data Science &amp; Analysis</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">Python</span>
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">Pandas</span>
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">NumPy</span>
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">Jupyter</span>
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">Excel</span>
+            </div>
+          </div>
+
+          <!-- AI & Machine Learning -->
+          <div data-skill-category="ai" class="skill-card surface-card rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4Z"></path>
+                  <circle cx="9" cy="14" r="1"></circle>
+                  <circle cx="15" cy="14" r="1"></circle>
+                </svg>
+              </div>
+              <h3 class="font-heading font-bold text-base" style="color: var(--text-primary);">AI &amp; Machine Learning</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">Machine Learning</span>
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">Scikit-learn</span>
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">Prompt Engineering</span>
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">Pandas</span>
+            </div>
+          </div>
+
+          <!-- Cloud, DevOps & IoT -->
+          <div data-skill-category="cloud" class="skill-card surface-card rounded-2xl p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background-color: var(--accent-secondary-soft); color: var(--accent-secondary);">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                </svg>
+              </div>
+              <h3 class="font-heading font-bold text-base" style="color: var(--text-primary);">Cloud, DevOps &amp; IoT</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">AWS</span>
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">Git</span>
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">ESP32</span>
+              <span class="font-mono-tech text-xs px-3 py-1.5 rounded-lg border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">Arduino</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. FEATURED PROJECTS SECTION
+         ====================================================================== -->
+    <section id="projects" class="py-16 sm:py-20 border-b" style="border-color: var(--border-subtle);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-primary);">03 / Selected Work</span>
+            <h2 class="font-heading font-bold text-3xl sm:text-4xl mt-2" style="color: var(--text-primary);">Featured Projects</h2>
+          </div>
+
+          <!-- Project Category Filter Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+            <button type="button" data-project-filter="all" class="project-filter filter-pill active px-3.5 py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-medium cursor-pointer">All (4)</button>
+            <button type="button" data-project-filter="fullstack" class="project-filter filter-pill px-3.5 py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-medium cursor-pointer">Full-Stack Web (2)</button>
+            <button type="button" data-project-filter="aiml" class="project-filter filter-pill px-3.5 py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-medium cursor-pointer">AI &amp; ML (1)</button>
+            <button type="button" data-project-filter="iot" class="project-filter filter-pill px-3.5 py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-medium cursor-pointer">IoT &amp; Embedded (1)</button>
+          </div>
+        </div>
+
+        <!-- 2x2 Responsive Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Project 1: MediCore -->
+          <article data-project-category="fullstack" class="project-card surface-card surface-card-interactive rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="font-mono-tech text-xs font-medium px-2.5 py-1 rounded-md" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);">Full-Stack Web</span>
+                <span class="font-mono-tech text-xs font-medium px-2.5 py-1 rounded-md" style="background-color: var(--accent-secondary-soft); color: var(--accent-secondary);">3-Tier RBAC + PDO Security</span>
+              </div>
+              <h3 class="font-heading font-bold text-xl mb-2.5" style="color: var(--text-primary);">MediCore — Premium Hospital Management System</h3>
+              <p class="text-sm leading-relaxed mb-5" style="color: var(--text-muted);">
+                Three-tier healthcare web application featuring a SaaS-level UI/UX and secure, role-based dashboards for Admins, Doctors, and Patients.
+              </p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">HTML5</span>
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">Tailwind CSS</span>
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">JavaScript</span>
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">PHP</span>
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">MySQL</span>
+              </div>
+              <button type="button" data-project-id="medicore" class="open-case-study w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold border cursor-pointer transition-colors hover:border-sky-500" style="background-color: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-primary);">
+                View Case Study
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2: SpotBook -->
+          <article data-project-category="fullstack" class="project-card surface-card surface-card-interactive rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="font-mono-tech text-xs font-medium px-2.5 py-1 rounded-md" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);">Full-Stack Web</span>
+                <span class="font-mono-tech text-xs font-medium px-2.5 py-1 rounded-md" style="background-color: var(--accent-secondary-soft); color: var(--accent-secondary);">Real-Time AJAX Scheduling</span>
+              </div>
+              <h3 class="font-heading font-bold text-xl mb-2.5" style="color: var(--text-primary);">SpotBook — Online Appointment Booking System</h3>
+              <p class="text-sm leading-relaxed mb-5" style="color: var(--text-muted);">
+                Comprehensive three-tier appointment booking platform with role-based access control and zero double-booking conflicts.
+              </p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">HTML</span>
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">CSS</span>
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">JavaScript</span>
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">AngularJS</span>
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">PHP</span>
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">MySQL</span>
+              </div>
+              <button type="button" data-project-id="spotbook" class="open-case-study w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold border cursor-pointer transition-colors hover:border-sky-500" style="background-color: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-primary);">
+                View Case Study
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 3: Smart Climate Predictor Dashboard -->
+          <article data-project-category="aiml" class="project-card surface-card surface-card-interactive rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="font-mono-tech text-xs font-medium px-2.5 py-1 rounded-md" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);">AI &amp; ML</span>
+                <span class="font-mono-tech text-xs font-medium px-2.5 py-1 rounded-md" style="background-color: var(--accent-secondary-soft); color: var(--accent-secondary);">0.8844 R² | 132K+ Rows</span>
+              </div>
+              <h3 class="font-heading font-bold text-xl mb-2.5" style="color: var(--text-primary);">Smart Climate Predictor Dashboard</h3>
+              <p class="text-sm leading-relaxed mb-5" style="color: var(--text-muted);">
+                Machine learning pipeline and interactive live web dashboard predicting environmental metrics from large-scale IoT telemetry data.
+              </p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">Python</span>
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">Pandas</span>
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">Scikit-learn</span>
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">Gradio</span>
+              </div>
+              <button type="button" data-project-id="climate" class="open-case-study w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold border cursor-pointer transition-colors hover:border-sky-500" style="background-color: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-primary);">
+                View Case Study
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 4: IoT-Based Smart Rain Detection System -->
+          <article data-project-category="iot" class="project-card surface-card surface-card-interactive rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="font-mono-tech text-xs font-medium px-2.5 py-1 rounded-md" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);">IoT &amp; Embedded</span>
+                <span class="font-mono-tech text-xs font-medium px-2.5 py-1 rounded-md" style="background-color: var(--accent-secondary-soft); color: var(--accent-secondary);">ESP32 Local HTTP Server</span>
+              </div>
+              <h3 class="font-heading font-bold text-xl mb-2.5" style="color: var(--text-primary);">IoT-Based Smart Rain Detection System</h3>
+              <p class="text-sm leading-relaxed mb-5" style="color: var(--text-muted);">
+                Hardware-to-browser environmental monitoring prototype serving a live auto-refreshing dashboard directly from an ESP32 microcontroller.
+              </p>
+            </div>
+            <div>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">C++</span>
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">ESP32</span>
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">WebServer</span>
+                <span class="font-mono-tech text-xs px-2.5 py-1 rounded-md border" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);">LM393</span>
+              </div>
+              <button type="button" data-project-id="rain" class="open-case-study w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl text-sm font-semibold border cursor-pointer transition-colors hover:border-sky-500" style="background-color: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-primary);">
+                View Case Study
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. EDUCATION SECTION
+         ====================================================================== -->
+    <section id="education" class="py-16 sm:py-20 border-b" style="border-color: var(--border-subtle);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-primary);">04 / Academic Background</span>
+          <h2 class="font-heading font-bold text-3xl sm:text-4xl mt-2" style="color: var(--text-primary);">Education</h2>
+        </div>
+
+        <div class="surface-card rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-heading font-bold text-xl sm:text-2xl" style="color: var(--text-primary);">Indus University, Ahmedabad</h3>
+              <p class="text-base font-medium mt-1" style="color: var(--accent-primary);">
+                Bachelor of Technology (B.Tech) in Computer Science &amp; Engineering
+              </p>
+              <p class="text-sm mt-3 max-w-2xl leading-relaxed" style="color: var(--text-muted);">
+                <strong style="color: var(--text-primary);">Focus Areas:</strong> Full-Stack Web Engineering, Machine Learning, Data Analysis, Database Systems, and Embedded IoT Systems.
+              </p>
+            </div>
+          </div>
+
+          <div class="shrink-0">
+            <span class="inline-flex items-center gap-2 font-mono-tech text-xs sm:text-sm font-medium px-4 py-2 rounded-xl border" style="background-color: var(--bg-elevated); border-color: var(--border-strong); color: var(--text-primary);">
+              <svg class="w-4 h-4" style="color: var(--accent-secondary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+                <line x1="16" x2="16" y1="2" y2="6"></line>
+                <line x1="8" x2="8" y1="2" y2="6"></line>
+                <line x1="3" x2="21" y1="10" y2="10"></line>
+              </svg>
+              Expected Graduation — 2027
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. CONTACT SECTION
+         ====================================================================== -->
+    <section id="contact" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider" style="color: var(--accent-primary);">05 / Get in Touch</span>
+          <h2 class="font-heading font-bold text-3xl sm:text-4xl mt-2 mb-3" style="color: var(--text-primary);">Let's Work Together</h2>
+          <p class="text-base leading-relaxed" style="color: var(--text-muted);">
+            I am actively seeking internships and entry-level software engineering roles. Reach out directly via email, phone, or the message form below.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left Column: Direct Contact Cards -->
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <!-- Email Card -->
+            <div class="surface-card rounded-2xl p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-medium uppercase tracking-wider" style="color: var(--text-muted);">Email</div>
+                  <a href="mailto:vishalsinghrajput94316@gmail.com" class="font-mono-tech text-sm font-medium truncate block hover:underline" style="color: var(--text-primary);">vishalsinghrajput94316@gmail.com</a>
+                </div>
+              </div>
+              <button type="button" data-copy="vishalsinghrajput94316@gmail.com" class="copy-trigger w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 cursor-pointer" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);" aria-label="Copy email address">
+                <svg class="w-4 h-4 copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <svg class="w-4 h-4 check-icon hidden" style="color: var(--accent-secondary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span class="sr-only copy-label">Copy</span>
+              </button>
+            </div>
+
+            <!-- Phone Card -->
+            <div class="surface-card rounded-2xl p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--accent-secondary-soft); color: var(--accent-secondary);">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-medium uppercase tracking-wider" style="color: var(--text-muted);">Phone</div>
+                  <a href="tel:+918733058929" class="font-mono-tech text-sm font-medium truncate block hover:underline" style="color: var(--text-primary);">+91-8733058929</a>
+                </div>
+              </div>
+              <button type="button" data-copy="+91-8733058929" class="copy-trigger w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 cursor-pointer" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-muted);" aria-label="Copy phone number">
+                <svg class="w-4 h-4 copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <svg class="w-4 h-4 check-icon hidden" style="color: var(--accent-secondary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span class="sr-only copy-label">Copy</span>
+              </button>
+            </div>
+
+            <!-- Location Card -->
+            <div class="surface-card rounded-2xl p-5 flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-medium uppercase tracking-wider" style="color: var(--text-muted);">Location</div>
+                <div class="text-sm font-medium" style="color: var(--text-primary);">Ahmedabad, Gujarat, India</div>
+              </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <a href="https://www.linkedin.com/in/vishalsingh-cse/" target="_blank" rel="noopener noreferrer" class="surface-card surface-card-interactive rounded-xl px-4 py-3 min-h-[44px] flex items-center justify-center gap-2 text-sm font-medium cursor-pointer" style="color: var(--text-primary);">
+                <svg class="w-4 h-4" style="color: var(--accent-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect width="4" height="12" x="2" y="9"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+                LinkedIn
+              </a>
+              <a href="https://github.com/your-github-username" target="_blank" rel="noopener noreferrer" class="surface-card surface-card-interactive rounded-xl px-4 py-3 min-h-[44px] flex items-center justify-center gap-2 text-sm font-medium cursor-pointer" style="color: var(--text-primary);">
+                <svg class="w-4 h-4" style="color: var(--accent-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                </svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Accessible Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" novalidate="" class="surface-card rounded-2xl p-6 sm:p-8 space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="contact-name" class="block text-sm font-medium mb-1.5" style="color: var(--text-primary);">Full Name</label>
+                  <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" class="w-full px-4 py-2.5 min-h-[44px] rounded-xl border text-sm" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);" required="">
+                  <p id="error-name" class="text-xs mt-1.5 hidden" style="color: var(--danger);" role="alert"></p>
+                </div>
+
+                <div>
+                  <label for="contact-email" class="block text-sm font-medium mb-1.5" style="color: var(--text-primary);">Email Address</label>
+                  <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" class="w-full px-4 py-2.5 min-h-[44px] rounded-xl border text-sm" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);" required="">
+                  <p id="error-email" class="text-xs mt-1.5 hidden" style="color: var(--danger);" role="alert"></p>
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-subject" class="block text-sm font-medium mb-1.5" style="color: var(--text-primary);">Subject</label>
+                <input id="contact-subject" name="subject" type="text" placeholder="Internship Opportunity / Project Inquiry" class="w-full px-4 py-2.5 min-h-[44px] rounded-xl border text-sm" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);" required="">
+                <p id="error-subject" class="text-xs mt-1.5 hidden" style="color: var(--danger);" role="alert"></p>
+              </div>
+
+              <div>
+                <label for="contact-message" class="block text-sm font-medium mb-1.5" style="color: var(--text-primary);">Message</label>
+                <textarea id="contact-message" name="message" rows="4" placeholder="Tell me about the role, team, or project you have in mind..." class="w-full px-4 py-3 rounded-xl border text-sm resize-y" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);" required=""></textarea>
+                <p id="error-message" class="text-xs mt-1.5 hidden" style="color: var(--danger);" role="alert"></p>
+              </div>
+
+              <!-- Confirmation Banner -->
+              <div id="form-success" class="hidden p-4 rounded-xl border text-sm flex items-start gap-3" style="background-color: var(--accent-secondary-soft); border-color: rgba(16, 185, 129, 0.35); color: var(--accent-secondary);" role="status">
+                <svg class="w-5 h-5 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <div>
+                  <strong class="font-semibold block">Message prepared successfully!</strong>
+                  <span style="color: var(--text-primary);">Thank you for reaching out. You can also send this directly via your email client using the button below.</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-xl text-sm font-semibold text-white cursor-pointer transition-transform duration-200 hover:-translate-y-0.5" style="background-color: var(--accent-primary);">
+                  Send Message
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m22 2-7 20-4-9-9-4Z"></path>
+                    <path d="M22 2 11 13"></path>
+                  </svg>
+                </button>
+
+                <a id="mailto-fallback" href="mailto:vishalsinghrajput94316@gmail.com?subject=Portfolio%20Inquiry" class="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl text-xs sm:text-sm font-medium border cursor-pointer" style="border-color: var(--border-subtle); color: var(--text-muted);">
+                  Open in Email App
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" x2="21" y1="14" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       8. FOOTER
+       ======================================================================== -->
+  <footer class="border-t py-8" style="background-color: var(--bg-surface); border-color: var(--border-subtle);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm" style="color: var(--text-muted);">
+        © 2026 Vishal Singh Rajput. All rights reserved.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 text-sm" style="color: var(--text-muted);">
+        <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#about" class="hover:underline">About</a>
+        <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#skills" class="hover:underline">Skills</a>
+        <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#projects" class="hover:underline">Projects</a>
+        <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#education" class="hover:underline">Education</a>
+        <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#contact" class="hover:underline">Contact</a>
+        <a href="mailto:vishalsinghrajput94316@gmail.com" class="font-mono-tech hover:underline" style="color: var(--accent-primary);">vishalsinghrajput94316@gmail.com</a>
+      </div>
+
+      <a href="file:///D:/Documents/project/vishal_singh_rajput_developer_portfolio.html#top" aria-label="Back to top" class="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl border text-xs font-medium cursor-pointer" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">
+        Back to Top
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m18 15-6-6-6 6"></path>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       ACCESSIBLE CASE STUDY MODAL
+       ======================================================================== -->
+  <div id="case-study-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-panel surface-card w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl p-6 sm:p-8 relative">
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="modal-category" class="font-mono-tech text-xs font-medium px-2.5 py-1 rounded-md" style="background-color: var(--accent-primary-soft); color: var(--accent-primary);"></span>
+          <span id="modal-metric" class="font-mono-tech text-xs font-medium px-2.5 py-1 rounded-md" style="background-color: var(--accent-secondary-soft); color: var(--accent-secondary);"></span>
+        </div>
+        <button id="modal-close" type="button" aria-label="Close case study modal" class="w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 cursor-pointer" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <h3 id="modal-title" class="font-heading font-bold text-2xl mb-3" style="color: var(--text-primary);"></h3>
+      <p id="modal-summary" class="text-sm sm:text-base leading-relaxed mb-6" style="color: var(--text-muted);"></p>
+
+      <div class="mb-6">
+        <h4 class="font-heading font-semibold text-sm uppercase tracking-wider mb-3" style="color: var(--text-primary);">Engineering Highlights &amp; Architecture</h4>
+        <ul id="modal-points" class="space-y-3"></ul>
+      </div>
+
+      <div class="pt-5 border-t" style="border-color: var(--border-subtle);">
+        <h4 class="font-heading font-semibold text-xs uppercase tracking-wider mb-3" style="color: var(--text-muted);">Technology Stack</h4>
+        <div id="modal-tech" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       INTERACTIVE JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      /* --------------------------------------------------------------------
+         1. Dark / Light Theme Toggle (persisted in localStorage)
+         -------------------------------------------------------------------- */
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+
+      function updateThemeIcons(theme) {
+        if (theme === 'dark') {
+          iconSun.classList.remove('hidden');
+          iconMoon.classList.add('hidden');
+        } else {
+          iconSun.classList.add('hidden');
+          iconMoon.classList.remove('hidden');
+        }
+      }
+
+      updateThemeIcons(htmlEl.getAttribute('data-theme') || 'dark');
+
+      themeToggleBtn.addEventListener('click', function () {
+        const current = htmlEl.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        htmlEl.setAttribute('data-theme', next);
+        updateThemeIcons(next);
+        try {
+          localStorage.setItem('vsr-portfolio-theme', next);
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         2. Mobile Navigation Drawer
+         -------------------------------------------------------------------- */
+      const mobileOpenBtn = document.getElementById('mobile-menu-open');
+      const mobileCloseBtn = document.getElementById('mobile-menu-close');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const mobileBackdrop = document.getElementById('mobile-drawer-backdrop');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function openMobileMenu() {
+        mobileDrawer.classList.remove('hidden');
+        mobileOpenBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMobileMenu() {
+        mobileDrawer.classList.add('hidden');
+        mobileOpenBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      mobileOpenBtn.addEventListener('click', openMobileMenu);
+      mobileCloseBtn.addEventListener('click', closeMobileMenu);
+      mobileBackdrop.addEventListener('click', closeMobileMenu);
+      mobileNavLinks.forEach(function (link) {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      /* --------------------------------------------------------------------
+         3. Active Scroll-Spy Navigation
+         -------------------------------------------------------------------- */
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link[data-nav]');
+
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              navLinks.forEach(function (link) {
+                link.classList.toggle('active', link.getAttribute('data-nav') === id);
+              });
+            }
+          });
+        },
+        { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+      );
+
+      sections.forEach(function (sec) {
+        observer.observe(sec);
+      });
+
+      /* --------------------------------------------------------------------
+         4. One-Click Copy Utility (iframe-safe execCommand fallback)
+         -------------------------------------------------------------------- */
+      function copyTextToClipboard(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+          // Fallback ignored if blocked
+        }
+        document.body.removeChild(textarea);
+      }
+
+      document.querySelectorAll('.copy-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const textToCopy = btn.getAttribute('data-copy');
+          if (!textToCopy) return;
+          copyTextToClipboard(textToCopy);
+
+          const copyIcon = btn.querySelector('.copy-icon');
+          const checkIcon = btn.querySelector('.check-icon');
+          const label = btn.querySelector('.copy-label');
+          const originalLabel = label ? label.textContent : '';
+
+          if (copyIcon) copyIcon.classList.add('hidden');
+          if (checkIcon) checkIcon.classList.remove('hidden');
+          if (label && !label.classList.contains('sr-only')) {
+            label.textContent = 'Copied!';
+          }
+
+          setTimeout(function () {
+            if (copyIcon) copyIcon.classList.remove('hidden');
+            if (checkIcon) checkIcon.classList.add('hidden');
+            if (label && !label.classList.contains('sr-only')) {
+              label.textContent = originalLabel;
+            }
+          }, 1800);
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         5. Technical Skills Category Filter
+         -------------------------------------------------------------------- */
+      const skillFilterBtns = document.querySelectorAll('.skill-filter');
+      const skillCards = document.querySelectorAll('.skill-card');
+
+      skillFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-skill-filter');
+          skillFilterBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+
+          skillCards.forEach(function (card) {
+            const cat = card.getAttribute('data-skill-category');
+            if (filter === 'all' || cat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         6. Featured Projects Category Filter
+         -------------------------------------------------------------------- */
+      const projectFilterBtns = document.querySelectorAll('.project-filter');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      projectFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-project-filter');
+          projectFilterBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+
+          projectCards.forEach(function (card) {
+            const cat = card.getAttribute('data-project-category');
+            if (filter === 'all' || cat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         7. Project Case Study Modal
+         -------------------------------------------------------------------- */
+      const caseStudies = {
+        medicore: {
+          category: 'Full-Stack Web',
+          metric: '3-Tier RBAC + PDO Security',
+          title: 'MediCore — Premium Hospital Management System',
+          summary: 'A three-tier healthcare web application built with a SaaS-level interface and strict role-based dashboards tailored for Admins, Doctors, and Patients.',
+          points: [
+            'Engineered a three-tier healthcare web application with a refined SaaS-level interface and distinct role-based dashboards (Admin, Doctor, Patient).',
+            'Implemented secure PHP session management, password_hash encryption, and PDO prepared statements to protect against SQL injection and unauthorized access.',
+            'Designed a normalized MySQL relational schema supporting dynamic appointment scheduling and real-time status updates.'
+          ],
+          tech: ['HTML5', 'Tailwind CSS', 'JavaScript', 'PHP', 'MySQL', 'PDO', 'RBAC']
+        },
+        spotbook: {
+          category: 'Full-Stack Web',
+          metric: 'Real-Time AJAX Scheduling',
+          title: 'SpotBook — Online Appointment Booking System',
+          summary: 'A comprehensive three-tier appointment booking platform engineered with role-based access control and live slot verification to prevent double-booking.',
+          points: [
+            'Architected a complete three-tier web application enabling streamlined appointment scheduling with role-based access control.',
+            'Integrated real-time availability tracking via AJAX to eliminate double-booking conflicts dynamically.',
+            'Built a normalized MySQL database structure with targeted indexing strategies for fast query performance.'
+          ],
+          tech: ['HTML', 'CSS', 'JavaScript', 'AngularJS', 'PHP', 'MySQL', 'AJAX']
+        },
+        climate: {
+          category: 'AI & ML',
+          metric: '0.8844 R² | 132K+ Rows',
+          title: 'Smart Climate Predictor Dashboard',
+          summary: 'An end-to-end machine learning pipeline and interactive web dashboard predicting environmental metrics from large-scale IoT telemetry datasets.',
+          points: [
+            'Processed, cleaned, and engineered features across more than 132,000 rows of IoT environmental telemetry data.',
+            'Trained and tuned a Gradient Boosting Regressor model achieving an R-Squared (R²) score of 0.8844.',
+            'Deployed an interactive, real-time prediction dashboard using the Gradio framework for accessible model testing.'
+          ],
+          tech: ['Python', 'Pandas', 'Scikit-learn', 'Gradient Boosting', 'Gradio']
+        },
+        rain: {
+          category: 'IoT & Embedded',
+          metric: 'ESP32 Local HTTP Server',
+          title: 'IoT-Based Smart Rain Detection System',
+          summary: 'A hardware-to-browser environmental monitoring prototype serving a live, auto-refreshing telemetry dashboard directly from an ESP32 microcontroller.',
+          points: [
+            'Configured an ESP32 microcontroller as a standalone Local HTTP Server for platform-independent browser visualization.',
+            'Programmed an auto-refreshing Live Dashboard delivering instant environmental status updates.',
+            'Implemented hardware-level alert logic using GPIO interfaces and LM393 sensor sensitivity calibration.'
+          ],
+          tech: ['C++', 'ESP32', 'WebServer', 'LM393', 'GPIO']
+        }
+      };
+
+      const modal = document.getElementById('case-study-modal');
+      const modalCloseBtn = document.getElementById('modal-close');
+      const modalCategory = document.getElementById('modal-category');
+      const modalMetric = document.getElementById('modal-metric');
+      const modalTitle = document.getElementById('modal-title');
+      const modalSummary = document.getElementById('modal-summary');
+      const modalPoints = document.getElementById('modal-points');
+      const modalTech = document.getElementById('modal-tech');
+      let lastFocusedEl = null;
+
+      function openModal(projectId) {
+        const data = caseStudies[projectId];
+        if (!data) return;
+
+        lastFocusedEl = document.activeElement;
+        modalCategory.textContent = data.category;
+        modalMetric.textContent = data.metric;
+        modalTitle.textContent = data.title;
+        modalSummary.textContent = data.summary;
+
+        modalPoints.innerHTML = '';
+        data.points.forEach(function (pt) {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-3 text-sm leading-relaxed';
+          li.style.color = 'var(--text-muted)';
+          li.innerHTML =
+            '<svg class="w-4 h-4 shrink-0 mt-1" style="color: var(--accent-secondary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+            '<span>' + pt + '</span>';
+          modalPoints.appendChild(li);
+        });
+
+        modalTech.innerHTML = '';
+        data.tech.forEach(function (t) {
+          const span = document.createElement('span');
+          span.className = 'font-mono-tech text-xs px-3 py-1 rounded-lg border';
+          span.style.backgroundColor = 'var(--bg-elevated)';
+          span.style.borderColor = 'var(--border-subtle)';
+          span.style.color = 'var(--text-primary)';
+          span.textContent = t;
+          modalTech.appendChild(span);
+        });
+
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        modalCloseBtn.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocusedEl) lastFocusedEl.focus();
+      }
+
+      document.querySelectorAll('.open-case-study').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal(btn.getAttribute('data-project-id'));
+        });
+      });
+
+      modalCloseBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (modal.classList.contains('open')) closeModal();
+          if (!mobileDrawer.classList.contains('hidden')) closeMobileMenu();
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         8. Accessible Contact Form Validation & Mailto Fallback
+         -------------------------------------------------------------------- */
+      const form = document.getElementById('contact-form');
+      const nameInput = document.getElementById('contact-name');
+      const emailInput = document.getElementById('contact-email');
+      const subjectInput = document.getElementById('contact-subject');
+      const messageInput = document.getElementById('contact-message');
+      const formSuccess = document.getElementById('form-success');
+      const mailtoFallback = document.getElementById('mailto-fallback');
+
+      function setFieldError(inputEl, errorId, message) {
+        const errorEl = document.getElementById(errorId);
+        if (message) {
+          errorEl.textContent = message;
+          errorEl.classList.remove('hidden');
+          inputEl.setAttribute('aria-invalid', 'true');
+        } else {
+          errorEl.textContent = '';
+          errorEl.classList.add('hidden');
+          inputEl.removeAttribute('aria-invalid');
+        }
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        let valid = true;
+
+        const nameVal = nameInput.value.trim();
+        const emailVal = emailInput.value.trim();
+        const subjectVal = subjectInput.value.trim();
+        const messageVal = messageInput.value.trim();
+
+        if (nameVal.length < 2) {
+          setFieldError(nameInput, 'error-name', 'Please enter your full name.');
+          valid = false;
+        } else {
+          setFieldError(nameInput, 'error-name', '');
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(emailVal)) {
+          setFieldError(emailInput, 'error-email', 'Please enter a valid email address.');
+          valid = false;
+        } else {
+          setFieldError(emailInput, 'error-email', '');
+        }
+
+        if (subjectVal.length < 3) {
+          setFieldError(subjectInput, 'error-subject', 'Please provide a brief subject.');
+          valid = false;
+        } else {
+          setFieldError(subjectInput, 'error-subject', '');
+        }
+
+        if (messageVal.length < 10) {
+          setFieldError(messageInput, 'error-message', 'Please enter a message of at least 10 characters.');
+          valid = false;
+        } else {
+          setFieldError(messageInput, 'error-message', '');
+        }
+
+        if (!valid) {
+          formSuccess.classList.add('hidden');
+          return;
+        }
+
+        // Update mailto fallback link with the user's message details
+        const mailtoSubject = encodeURIComponent(subjectVal);
+        const mailtoBody = encodeURIComponent('Hi Vishal,\n\n' + messageVal + '\n\nBest regards,\n' + nameVal + ' (' + emailVal + ')');
+        mailtoFallback.setAttribute('href', 'mailto:vishalsinghrajput94316@gmail.com?subject=' + mailtoSubject + '&body=' + mailtoBody);
+
+        formSuccess.classList.remove('hidden');
+        form.reset();
+      });
+    });
+  </script>
+
+</body></html>
